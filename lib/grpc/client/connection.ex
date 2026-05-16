@@ -255,7 +255,7 @@ defmodule GRPC.Client.Connection do
     resp = {:ok, %Channel{channel | adapter_payload: %{conn_pid: nil}}}
 
     if Map.has_key?(state, :real_channels) do
-      Enum.map(state.real_channels, fn {_key, {:ok, ch}} ->
+      Enum.map(state.real_channels, fn {_key, ch} ->
         adapter.disconnect(ch)
       end)
 
